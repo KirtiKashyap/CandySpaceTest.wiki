@@ -1,10 +1,10 @@
 First of all we need to add these dependencies in build.gradle app module file 
 
- //Testing dependency
-
+ 
+Dependency
 `
   
-
+    //Testing dependency
     //mockito kotlin for mok
     testImplementation "com.nhaarman.mockitokotlin2:mockito-kotlin:2.2.0"
     // required if you want to use Mockito for unit tests
