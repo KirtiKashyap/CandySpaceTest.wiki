@@ -1,5 +1,5 @@
 Create a Project structure
-right click on the project structure and create packages
+right click on the project and create packages
 
 1.base
 2.injection
@@ -12,20 +12,14 @@ right click on the project structure and create packages
 Lifecycle library
 We want the BaseViewModel to extend the ViewModel class of Android Architecture Components. So we will add a dependency to the lifecycle extension library (which includes both ViewModel and LiveData libraries) in our project.
 In the project’s build.gradle file, add a line to define the version of the lifecycle extension library:
-`
-buildscript {
+`buildscript {
     ext.kotlin_version = '1.2.30'
     ext.lifecycle_version = '1.1.1'
-    
-    //...
-}
-`
+   
+}`
 Then in the module’s build.gradle file, add the dependency to the lifecycle extension library:
-`//...
-dependencies {
-    //...
-
-    // LiveData & ViewModel
+`dependencies {
+ 
     implementation "android.arch.lifecycle:extensions:$lifecycle_version"
 }`
 
@@ -36,8 +30,7 @@ Add a kotlin class named BaseViewModel in the base package we just created. As w
 `import android.arch.lifecycle.ViewModel
 
 abstract class BaseViewModel: ViewModel(){
-    //...
-}`
+ }`
 
 ****Model
 Now that we have created the base ViewModel, let us focus on the model. 
@@ -51,13 +44,10 @@ Now that model is done, we will have to retrieve a list of User from the StockEx
     ext.kotlin_version = '1.2.30'
     ext.lifecycle_version = '1.1.1'
     ext.retrofit_version = '2.4.0'
-
-    //...
 }`
 We will also add Retrofit’s adapters and converters as we will use RxJava to subscribe to the API calls and Gson to parse the JSON files. Just add the following lines to the module’s build.gradle file:
 
-`//...
-dependencies {
+`dependencies {
     // ...
  implementation "com.squareup.retrofit2:retrofit:$retrofit_version"
     implementation "com.squareup.retrofit2:adapter-rxjava2:$retrofit_version"
@@ -103,22 +93,15 @@ Now, let us take advantage of dependency injection to let Retrofit services be i
     ext.lifecycle_version = '1.1.1'
     ext.retrofit_version = '2.4.0'
     ext.dagger2_version = '2.16'
-
-    //...
 }`
 
 We will start by adding Dagger 2 libary dependency in the build.gradle file of the module. As Dagger 2 includes an annotation processor, we will also have to apply kotlin-apt plugin to the module:
 `apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-android-extensions'
-apply plugin: 'kotlin-kapt'
-
-// ...
-
-dependencies {
-    // ...
-
-    // Dagger 2
+apply plugin: 'kotlin-kapt
+'dependencies {
+  
     implementation "com.google.dagger:dagger:$dagger2_version"
     kapt "com.google.dagger:dagger-compiler:$dagger2_version"
     compileOnly "org.glassfish:javax.annotation:3.1.1"
