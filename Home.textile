@@ -1,5 +1,8 @@
 Welcome to the CandySpaceTest wiki!
 
+# The Challenge
+For this challenge build an app that connects to the
+StackExchange API and displays users as described below
 ### Main Screen
 
 Display an input field and Button to search for users by name.  
