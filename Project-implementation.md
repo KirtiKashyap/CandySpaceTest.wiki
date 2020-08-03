@@ -48,3 +48,49 @@ First of all we need to add these dependencies in build.gradle app module file
     //Glide
     implementation 'com.github.bumptech.glide:glide:4.11.0'
     annotationProcessor 'com.github.bumptech.glide:compiler:4.11.0'`
+
+Create a Project structure
+right click on the project structure and create packages
+
+1.base
+2.injection
+3.model
+4.network
+5.utils
+6.view
+7.viewmodel
+
+In the base folder create an abstract BaseViewModel class
+
+`
+abstract class BaseViewModel : ViewModel() {
+
+    private var mApplication: Application? = null
+
+    /**
+     * Return the application.
+     */
+    open fun <T : Application?> getApplication(): T {
+        return mApplication as T
+    }
+    private val injector: ViewModelInjector = DaggerViewModelInjector
+        .builder()
+        .networkModule(NetworkModule)
+        .build()
+
+    init {
+        inject()
+    }
+
+    /**
+     * Injects the required dependencies
+     */
+    private fun inject() {
+        when (this) {
+            is UserListViewModel -> injector.inject(this)
+        }
+    }
+}
+`  
+
+
