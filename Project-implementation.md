@@ -1,5 +1,4 @@
-First of all we need dependencies 
-add these dependency in your build.gradle 
+First of all we need to add these dependencies in build.gradle app module file 
 
 //Testing dependency
     testImplementation 'junit:junit:4.12'
