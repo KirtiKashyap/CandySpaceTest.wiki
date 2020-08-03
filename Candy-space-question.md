@@ -1,4 +1,4 @@
-Consuming a REST API using Retrofit2 with the MVVM Pattern in Android
+# Consuming a REST API using Retrofit2 with the MVVM Pattern in Android
 
 Design patterns are important to help us create cleaner more extensible code with a clear separation of concerns. Understanding how all the Android Jetpack architecture components fit together in the Model View ViewModel (MVVM) design pattern is not a simple task and adding integrating with an API to the mix can increase the learning curve. After doing some research on how to use Retrofit2 to consume an API while following the MVVM pattern, I have put together this tutorial to share what I have learnt.
 
@@ -18,17 +18,17 @@ All of the code samples that will be shown in this article in the tutorial secti
 
 Before we jump into the tutorial I will also cover the following.
 
-What is Retrofit?
-What is MVVM?
-How can the MVVM pattern be applied in Android app development
-What is Retrofit?
+# What is Retrofit?
+# What is MVVM?
+# How can the MVVM pattern be applied in Android app development
+****What is Retrofit?****
 Retrofit is a HTTP client for Android and Java by Square, Inc that simplifies the implementation of integrating with a REST API both for generating requests and handling responses.
 
 Retrofit is easy to use for developers as it automates a lot of the work required to integrate with an API by transforming an Java interface that you write containing annotations and method declarations of the operations on the API that you consume.
 
 Later in the post in the tutorial section I will show an example of how you can use Retrofit2 in our repository to integration with an API.
 
-What is MVVM?
+****What is MVVM?****
 MVVM stands for Model View ViewModel and it is a design pattern which enables you to create a separation of concerns from the different components within your app in addition to allowing you to drive the user interface from your model.
 
 In MVVM, the Model is made up of the data models, business logic and application data.
