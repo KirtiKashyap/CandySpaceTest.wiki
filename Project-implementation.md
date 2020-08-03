@@ -1,6 +1,7 @@
 First of all we need to add these dependencies in build.gradle app module file 
 
-//Testing dependency
+
+`//Testing dependency
     testImplementation 'junit:junit:4.12'
     androidTestImplementation 'androidx.test.ext:junit:1.1.1'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.2.0'
@@ -47,4 +48,4 @@ First of all we need to add these dependencies in build.gradle app module file
 
     //Glide
     implementation 'com.github.bumptech.glide:glide:4.11.0'
-    annotationProcessor 'com.github.bumptech.glide:compiler:4.11.0'
+    annotationProcessor 'com.github.bumptech.glide:compiler:4.11.0'`
